@@ -49,7 +49,6 @@ def bangun_graf(data_jalur):
 def normalisasi(teks):
     return " ".join(teks.lower().split())
 
-
 def cari_gedung(graf, teks):
     teks = normalisasi(teks)
     for gedung in graf:
@@ -57,12 +56,10 @@ def cari_gedung(graf, teks):
             return gedung
     return None
 
-
 def daftar_gedung(graf):
     print("Gedung yang tersedia:")
     for gedung in sorted(graf):
         print(f"  - {gedung}")
-
 
 def minta_gedung(graf, pertanyaan):
     while True:
@@ -83,18 +80,17 @@ def minta_gedung(graf, pertanyaan):
 def dijkstra(graf, asal, tujuan):
     #jarak awal seluruh gedung kecuali gedung asal tak hingga (inf)
     jarak = {gedung: float("inf") for gedung in graf}
-    pendahulu = {}
     jarak[asal] = 0
-
+    pendahulu = {}
     antrean = [(0, asal)]  # min-heap berisi (jarak, gedung)
+
     while antrean:
         jarak_sekarang, gedung = heapq.heappop(antrean)
 
-        # Entri usang: gedung ini sudah pernah ditemukan dengan jarak lebih pendek.
+        # Lewati jika pernah ditemukan dengan jarak lebih pendek.
         if jarak_sekarang > jarak[gedung]:
             continue
-
-        # Tujuan keluar dari antrean -> jaraknya sudah pasti minimum.
+        # Tujuan keluar dari antrean, jaraknya sudah pasti minimum, pengecekkan dihentikan.
         if gedung == tujuan:
             break
 
@@ -114,7 +110,7 @@ def rekonstruksi_jalur(pendahulu, asal, tujuan):
     #Mencatat dari belakang untuk memastikan rantai terhubung
     while jalur[-1] != asal:
         gedung_sebelumnya = pendahulu.get(jalur[-1])
-        if gedung_sebelumnya is None:  # rantai terputus -> tidak ada jalur
+        if gedung_sebelumnya is None:  # rantai terputus, tidak ada jalur
             return []
         jalur.append(gedung_sebelumnya)
     jalur.reverse()
@@ -126,7 +122,6 @@ def cari_jalur_terpendek(graf, asal, tujuan):
     jalur = rekonstruksi_jalur(pendahulu, asal, tujuan)
     return jalur, jarak[tujuan]
 
-
 # LANGKAH 6: Menampilkan hasil
 def tampilkan_hasil(asal, tujuan, jalur, total_jarak):
     if not jalur:
@@ -135,12 +130,11 @@ def tampilkan_hasil(asal, tujuan, jalur, total_jarak):
         print(f"-> Rute terpendek : {' -> '.join(jalur)}")
         print(f"-> Total jarak : {total_jarak} m")
 
-
 # LANGKAH 7: Program utama
 # Bisa diganti jadi fungsi biasa saat integrasi sistem
 def main():
     graf = bangun_graf(DATA_JALUR)
-
+    # isi print bisa diganti sesui kebutuhan
     print("=== Peta Interaktif Kampus ===")
     print("Ketik 'daftar' untuk melihat gedung, atau 'keluar' untuk berhenti.\n")
 

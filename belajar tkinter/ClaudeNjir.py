@@ -21,7 +21,7 @@ HARI = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
 DATA_KELAS = {
     "STEI": {
         "Matematika": {
-            "01": ("Minggu", "19:30", "Labtek IV", "101"),
+            "01": ("Minggu", "20:27", "Labtek IV", "101"),
             "02": ("Selasa", "10:00", "Labtek IV", "102"),
         },
         "Fisika": {
