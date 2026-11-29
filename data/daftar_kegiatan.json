@@ -1,0 +1,44 @@
+{
+  "USER_INFO": {
+    "nama": "John Doe",
+    "nim": "123456789",
+    "jurusan": "STEI",
+    "kelas": {
+      "Matematika": "01",
+      "Fisika": "02",
+      "Berkom": "02",
+      "Kimia": "01",
+      "statistika": "01"
+    }
+  },
+  "DATA_KELAS": {
+    "STEI": {
+      "Matematika": {
+        "01": ["Senin", "08:00", "Labtek IV", "101"],
+        "02": ["Selasa", "10:00", "Labtek IV", "102"]
+      },
+      "Fisika": {
+        "01": ["Senin", "13:00", "GKU 1", "201"],
+        "02": ["Rabu", "08:00", "GKU 2", "202"]
+      },
+      "Berkom": {
+        "01": ["Kamis", "09:30", "Labtek I", "301"],
+        "02": ["Jumat", "07:30", "Gedung A", "103"]
+      },
+      "Kimia": {
+        "01": ["Rabu", "12:30", "Labtek I", "301"],
+        "02": ["Kamis", "07:30", "Gedung C", "103"]
+      }
+    },
+    "FTI": {
+      "Kimia": {
+        "01": ["Senin", "09:00", "Gedung B", "104"],
+        "02": ["Rabu", "13:00", "Gedung C", "105"]
+      },
+      "Statistika": {
+        "01": ["Selasa", "08:00", "GKU 3", "101"],
+        "02": ["Kamis", "15:00", "GKU 3", "102"]
+      }
+    }
+  }
+}

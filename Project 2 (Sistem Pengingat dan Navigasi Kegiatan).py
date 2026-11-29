@@ -1,5 +1,3 @@
-print("Hello World")
+#wat dis owo
 
-x = str(input())
-if x =="ges":
-    print("ya saya")
+
