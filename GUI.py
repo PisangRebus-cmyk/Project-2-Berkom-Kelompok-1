@@ -1,9 +1,7 @@
-import tkinter as tk
-from Project2 import header
-root = tk.Tk()
-root.title("Jadwal Kegiatan")
+import json
 
-label = tk.Label(root, text=header())
-label.pack()
+from Project2 import coming_up_activities, header, input
 
-root.mainloop()
+print(header())
+print(coming_up_activities())
+print(input())
