@@ -137,6 +137,7 @@ def tampilkan_hasil(asal, tujuan, jalur, total_jarak):
 
 
 # LANGKAH 7: Program utama
+# Bisa diganti jadi fungsi biasa saat integrasi sistem
 def main():
     graf = bangun_graf(DATA_JALUR)
 
@@ -159,6 +160,6 @@ def main():
 
     print("Terima kasih, sampai jumpa!")
 
-# Menjalankan program utama (main)
+# Menjalankan program utama (main); Bisa dihilangkan saat integrasi sistem
 if __name__ == "__main__":
     main()
