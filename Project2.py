@@ -6,14 +6,21 @@ from pathlib import Path
 import tkinter as tk
 locale.setlocale(locale.LC_TIME, 'id_ID.UTF-8')
 
-data = json.load(open("data/daftar_kegiatan.json", encoding="utf-8"))
-hari_ini = datetime.now()
+data_path = Path(__file__).resolve().parent / "data" / "daftar_kegiatan.json"
+with data_path.open("r", encoding="utf-8") as file:
+    data_kelas = json.load(file)
+hari_ini = datetime.now() #waktu hari ini
+Hari = ["Senin", "Selasa", "Rabu", "Kamis", "Jumat", "Sabtu", "Minggu"]
+
+#uhhhh database? save file?
+user_info = {
 
 #header
 def header():
     print("—"*50)
     print(f"""
     PROGRAM PENGINGAT DAN PENJADWALAN KEGIATAN
+    Hai, {USER_INFO['nama']}
     Hari/Tanggal: {hari_ini.strftime("%A, %d/%m/%Y")}
     Waktu       : {hari_ini.strftime("%H:%M:%S")}
     """)
@@ -22,35 +29,37 @@ def header():
 #tampilkan daftar kegiatan yang akan datang pada hari ini
 def coming_up_activities():
     print("Kegiatan yang akan datang:")
-    for kegiatan in data:
-        try:
-            waktu_kegiatan = datetime.strptime(kegiatan['waktu'], "%d-%m-%Y %H:%M:%S")
-        except ValueError:
-            waktu_teks = kegiatan['waktu'].replace(".", ":")
-            waktu_kegiatan = datetime.strptime(
-                f"{hari_ini:%Y-%m-%d} {waktu_teks}",
-                "%Y-%m-%d %H:%M"
-            )
-        if waktu_kegiatan > hari_ini:
-            print(f"- {kegiatan['nama']} pada {waktu_kegiatan.strftime('%A, %d/%m/%Y %H:%M:%S')}")
+    pass
+
+
 
 def cekwaktu():
-    for kegiatan in data:
-        try:
-            waktu_kegiatan = datetime.strptime(kegiatan['waktu'], "%d-%m-%Y %H:%M:%S")
-        except ValueError:
-            waktu_teks = kegiatan['waktu'].replace(".", ":")
+    pass
+
 #idfk
-def kegiatan():
-    print(f"""
-    Nama Kegiatan: {kegiatan['nama']}
-    Waktu Kegiatan: {kegiatan['waktu']}
-    Lokasi Kegiatan: {kegiatan['lokasi']}
-    """)
+def kegiatan(): 
+    pass
 
 #menu maybe
-def input():
-    print("1. Tambah Kegiatan")
-    print("2. Lihat Kegiatan")
-    print("3. Hapus Kegiatan")
-    print("4. Keluar")
+def menu():
+    try:
+        while True:
+            print("\n--- MENU UTAMA ---")
+            print("1. Lihat jadwal seminggu")
+            print("2. Cek pengingat kuliah")
+            print("3. Navigasi kampus")
+            print("0. Keluar")
+            pilihan = input("Pilih menu: ").strip()
+
+            if pilihan == "1":
+                tampilkan_jadwal(jadwal)
+            elif pilihan == "2":
+                cek_pengingat(jadwal)
+            elif pilihan == "3":
+                navigasi(graf)
+            elif pilihan == "0":
+                break
+            else:
+                print("  Menu tidak valid.")
+    except (EOFError, KeyboardInterrupt):
+        print()
