@@ -1,7 +1,15 @@
 {
     "kegiatan": {
-        "nama": "Workshop Python",
-        "waktu": "09.00",
-        "lokasi": "Ruang A"
+       {"nama": "one",
+        "waktu_kegiatan": "10-09-2023 09:00:00",
+        "lokasi": "Ruang A"},
+
+        {"nama": "two",
+        "waktu_kegiatan": "10-09-2023 10:00:00",
+        "lokasi": "Ruang B"},
+
+        {"nama": "three",
+        "waktu_kegiatan": "10-09-2023 11:00:00",
+        "lokasi": "Ruang C"},
     }
 }
