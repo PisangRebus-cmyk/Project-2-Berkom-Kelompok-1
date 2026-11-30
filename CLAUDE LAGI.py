@@ -106,6 +106,17 @@ def pilih_dari_daftar(judul, pilihan):
         print("  Pilihan tidak valid, coba lagi.")
 
 
+def lengkapi_user_info():
+    """Jika nama/NIM di USER_INFO kosong (""), minta pengguna mengisinya.
+
+    Boleh dikosongkan lagi: nama jadi "Mahasiswa" dan NIM jadi "-".
+    """
+    if USER_INFO["nama"] == "":
+        USER_INFO["nama"] = input("Nama (boleh kosong): ").strip() or "Mahasiswa"
+    if USER_INFO["nim"] == "":
+        USER_INFO["nim"] = input("NIM  (boleh kosong): ").strip() or "-"
+
+
 def minta_data_pengguna():
     """Fakultas wajib dipilih, lalu pilih nomor kelas tiap mata kuliah.
 
@@ -290,6 +301,13 @@ def main():
     graf = bangun_graf(DATA_JALUR)
 
     print("=== Pengingat Kegiatan Kampus ===")
+    lengkapi_user_info()  # tanya nama/NIM hanya jika USER_INFO kosong
+    # Jika data pengguna kosong (""), minta pengguna mengisinya (boleh dikosongkan lagi)
+    if not USER_INFO["nama"]:
+        USER_INFO["nama"] = input("Nama: ").strip() or "Mahasiswa"
+    if not USER_INFO["nim"]:
+        USER_INFO["nim"] = input("NIM : ").strip() or "-"
+
     print(f"\nHalo, {USER_INFO['nama']} (ID: {USER_INFO['nim']})!")
     jadwal = minta_data_pengguna()  # hanya fakultas & nomor kelas yang ditanyakan
     tampilkan_jadwal(jadwal)  # jadwal langsung tampil setelah input
