@@ -302,11 +302,6 @@ def main():
 
     print("=== Pengingat Kegiatan Kampus ===")
     lengkapi_user_info()  # tanya nama/NIM hanya jika USER_INFO kosong
-    # Jika data pengguna kosong (""), minta pengguna mengisinya (boleh dikosongkan lagi)
-    if not USER_INFO["nama"]:
-        USER_INFO["nama"] = input("Nama: ").strip() or "Mahasiswa"
-    if not USER_INFO["nim"]:
-        USER_INFO["nim"] = input("NIM : ").strip() or "-"
 
     print(f"\nHalo, {USER_INFO['nama']} (ID: {USER_INFO['nim']})!")
     jadwal = minta_data_pengguna()  # hanya fakultas & nomor kelas yang ditanyakan
